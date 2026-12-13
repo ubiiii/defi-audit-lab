@@ -11,3 +11,4 @@ crytic-export/
 .env
 .env.*
 !.env.example
+slither/raw/

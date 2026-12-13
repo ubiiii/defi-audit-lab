@@ -36,9 +36,8 @@ contract SimpleAMM {
     }
 
     function swap(IERC20 tokenIn, uint256 amountIn, uint256 minOut) external returns (uint256 amountOut) {
-        bool zeroForOne;
-        if (tokenIn == token0) zeroForOne = true;
-        else if (tokenIn != token1) revert InvalidToken();
+        bool zeroForOne = tokenIn == token0;
+        if (!zeroForOne && tokenIn != token1) revert InvalidToken();
 
         _pull(tokenIn, amountIn);
         if (zeroForOne) {

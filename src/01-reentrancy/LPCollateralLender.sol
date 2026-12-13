@@ -32,8 +32,8 @@ contract LPCollateralLender {
     }
 
     function maxBorrow(address user) public view returns (uint256) {
-        uint256 value = (collateralShares[user] * pool.getPrice()) / 1e18;
-        uint256 limit = (value * LTV_BPS) / 10_000;
+        // Multiply before dividing to avoid precision loss.
+        uint256 limit = (collateralShares[user] * pool.getPrice() * LTV_BPS) / (1e18 * 10_000);
         return limit > debt[user] ? limit - debt[user] : 0;
     }
 

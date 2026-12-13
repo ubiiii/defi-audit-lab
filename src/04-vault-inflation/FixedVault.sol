@@ -2,6 +2,7 @@
 pragma solidity ^0.8.24;
 
 import {IERC20} from "../common/IERC20.sol";
+import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
 
 /// @title FixedVault
 /// @notice Fix for VulnerableVault using OpenZeppelin's (v4.9+) "virtual shares" defence,
@@ -14,7 +15,8 @@ import {IERC20} from "../common/IERC20.sol";
 ///         - Deposits that would mint 0 shares revert (slippage protection for the user).
 ///         Alternatives: seed the vault with "dead shares" at deployment (mint to address(0)
 ///         or the deployer), or track assets internally instead of using `balanceOf`.
-contract FixedVault {
+///         `nonReentrant` is defence in depth against tokens with transfer hooks (ERC-777).
+contract FixedVault is ReentrancyGuard {
     uint256 public constant DECIMALS_OFFSET = 6;
 
     IERC20 public immutable asset;
@@ -43,7 +45,7 @@ contract FixedVault {
         return (shares * (totalAssets() + 1)) / (totalSupply + 10 ** DECIMALS_OFFSET);
     }
 
-    function deposit(uint256 assets, address receiver) external returns (uint256 shares) {
+    function deposit(uint256 assets, address receiver) external nonReentrant returns (uint256 shares) {
         shares = convertToShares(assets);
         if (shares == 0) revert ZeroShares();
         if (!asset.transferFrom(msg.sender, address(this), assets)) revert TransferFailed();
@@ -51,7 +53,7 @@ contract FixedVault {
         balanceOf[receiver] += shares;
     }
 
-    function redeem(uint256 shares, address receiver) external returns (uint256 assets) {
+    function redeem(uint256 shares, address receiver) external nonReentrant returns (uint256 assets) {
         assets = convertToAssets(shares);
         if (assets == 0) revert ZeroAssets();
         balanceOf[msg.sender] -= shares;

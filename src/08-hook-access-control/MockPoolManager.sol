@@ -41,12 +41,12 @@ contract MockPoolManager {
     function initialize(PoolKey calldata key) external {
         bytes32 id = poolId(key);
         if (initialized[id]) revert PoolAlreadyInitialized();
+        initialized[id] = true; // a reverting hook rolls this back
         if (key.hooks != address(0)) {
             if (IHooks(key.hooks).beforeInitialize(msg.sender, key) != IHooks.beforeInitialize.selector) {
                 revert InvalidHookResponse();
             }
         }
-        initialized[id] = true;
     }
 
     function swap(PoolKey calldata key, int256 amountSpecified, bytes calldata hookData) external {
