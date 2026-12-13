@@ -1,0 +1,76 @@
+== src/01-reentrancy/FixedBank.sol
+  Medium        erc20-interface x1
+  Informational low-level-calls x1
+== src/01-reentrancy/FixedLPPool.sol
+  Informational low-level-calls x1
+== src/01-reentrancy/ILPPool.sol
+  (no findings)
+== src/01-reentrancy/LPCollateralLender.sol
+  Low           reentrancy-benign x1
+== src/01-reentrancy/PartiallyGuardedBank.sol
+  High          reentrancy-eth x1
+  Medium        erc20-interface x1
+  Informational low-level-calls x1
+== src/01-reentrancy/VulnerableBank.sol
+  High          reentrancy-eth x1
+  Medium        erc20-interface x1
+  Informational low-level-calls x1
+== src/01-reentrancy/VulnerableLPPool.sol
+  High          reentrancy-eth x1
+  Informational low-level-calls x1
+== src/02-oracle-manipulation/FixedLending.sol
+  Medium        unused-return x1
+  Low           reentrancy-benign x1
+  Low           timestamp x1
+== src/02-oracle-manipulation/MockPriceOracle.sol
+  (no findings)
+== src/02-oracle-manipulation/SimpleAMM.sol
+  Low           reentrancy-benign x2
+== src/02-oracle-manipulation/VulnerableLending.sol
+  Low           reentrancy-benign x1
+== src/03-unprotected-initializer/FixedWalletImpl.sol
+  Low           missing-zero-check x1
+  Informational assembly x1
+  Informational low-level-calls x1
+== src/03-unprotected-initializer/SimpleProxy.sol
+  Low           missing-zero-check x1
+  Informational assembly x2
+  Informational low-level-calls x1
+== src/03-unprotected-initializer/VulnerableWalletImpl.sol
+  Low           missing-zero-check x2
+  Informational assembly x1
+  Informational low-level-calls x1
+== src/04-vault-inflation/FixedVault.sol
+  Medium        incorrect-equality x2
+  Medium        reentrancy-no-eth x1
+  Low           reentrancy-benign x1
+== src/04-vault-inflation/VulnerableVault.sol
+  Medium        incorrect-equality x2
+  Medium        reentrancy-no-eth x1
+  Low           reentrancy-benign x1
+== src/05-signature-replay/FixedSigVault.sol
+  Low           reentrancy-benign x1
+  Low           timestamp x1
+  Informational naming-convention x1
+== src/05-signature-replay/VulnerableSigVault.sol
+  Low           reentrancy-benign x1
+== src/06-unchecked-call-fot/FixedTokenVault.sol
+  High          reentrancy-balance x1
+  Medium        incorrect-equality x1
+  Low           reentrancy-benign x1
+== src/06-unchecked-call-fot/VulnerableTokenVault.sol
+  Medium        unchecked-lowlevel x1
+  Low           reentrancy-benign x1
+  Informational low-level-calls x1
+== src/07-rounding/FixedPegSwap.sol
+  (no findings)
+== src/07-rounding/VulnerablePegSwap.sol
+  Medium        divide-before-multiply x2
+== src/08-hook-access-control/FixedRebateHook.sol
+  High          reentrancy-balance x1
+  Low           missing-zero-check x2
+== src/08-hook-access-control/MockPoolManager.sol
+  (no findings)
+== src/08-hook-access-control/VulnerableRebateHook.sol
+  High          reentrancy-balance x1
+  Low           missing-zero-check x1
