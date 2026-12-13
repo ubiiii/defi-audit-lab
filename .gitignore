@@ -1,0 +1,13 @@
+# Foundry
+cache/
+out/
+broadcast/
+
+# Python venv for Slither
+.venv/
+crytic-export/
+
+# Env
+.env
+.env.*
+!.env.example
