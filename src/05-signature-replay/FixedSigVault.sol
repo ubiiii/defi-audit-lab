@@ -44,15 +44,9 @@ contract FixedSigVault {
         balanceOf[msg.sender] += amount;
     }
 
-    function withdrawWithSig(
-        address owner,
-        address to,
-        uint256 amount,
-        uint256 deadline,
-        uint8 v,
-        bytes32 r,
-        bytes32 s
-    ) external {
+    function withdrawWithSig(address owner, address to, uint256 amount, uint256 deadline, uint8 v, bytes32 r, bytes32 s)
+        external
+    {
         if (block.timestamp > deadline) revert Expired();
 
         // Consume the nonce as part of building the digest: a replay uses a stale nonce.
@@ -72,9 +66,7 @@ contract FixedSigVault {
 
     function _buildDomainSeparator() private view returns (bytes32) {
         return keccak256(
-            abi.encode(
-                DOMAIN_TYPEHASH, keccak256("FixedSigVault"), keccak256("1"), block.chainid, address(this)
-            )
+            abi.encode(DOMAIN_TYPEHASH, keccak256("FixedSigVault"), keccak256("1"), block.chainid, address(this))
         );
     }
 }

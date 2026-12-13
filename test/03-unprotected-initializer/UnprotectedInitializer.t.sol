@@ -20,8 +20,9 @@ contract UnprotectedInitializerTest is Test {
     function test_exploit_reinitialize_takeOverWallet() public {
         VulnerableWalletImpl impl = new VulnerableWalletImpl();
         vm.prank(deployer);
-        address payable proxy =
-            payable(address(new SimpleProxy(address(impl), abi.encodeCall(VulnerableWalletImpl.initialize, (deployer)))));
+        address payable proxy = payable(address(
+                new SimpleProxy(address(impl), abi.encodeCall(VulnerableWalletImpl.initialize, (deployer)))
+            ));
         vm.deal(proxy, 100 ether);
         VulnerableWalletImpl wallet = VulnerableWalletImpl(proxy);
         assertEq(wallet.owner(), deployer);
